@@ -1,0 +1,284 @@
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  background-color: #fdfdfd;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dark Mode */
+.app.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+  color: white;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+header button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #1e40af;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+header button:hover {
+  background: #f3f4f6;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid #3b82f6;
+  background: transparent;
+  color: #3b82f6;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  padding: 1.5rem;
+}
+
+.photo {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.app.dark-mode .photo {
+  background: #1e1e1e;
+}
+
+.photo:hover {
+  transform: scale(1.03);
+}
+
+.photo img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  padding: 0.8rem;
+}
+
+.caption h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.caption p {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.app.dark-mode .caption p {
+  color: #aaa;
+}
+
+/* Lightbox */
+/* Lightbox Style */
+/* Lightbox Style */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Tombol melayang */
+.lightbox .download-btn,
+.lightbox .close-btn {
+  position: absolute;
+  top: 20px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s ease;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Download button */
+.lightbox .download-btn {
+  right: 70px;
+  background-color: #28a745;
+}
+.lightbox .download-btn:hover {
+  background-color: #218838;
+}
+
+/* Close button */
+.lightbox .close-btn {
+  right: 20px;
+  background-color: #dc3545;
+}
+.lightbox .close-btn:hover {
+  background-color: #c82333;
+}
+
+
+/* Kembali */
+.back-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 24px;
+  background-color: #0077cc;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.kembali {
+  width: 220px;
+  margin-left: 10px;
+}
+
+.back-button:hover {
+  background-color: #005fa3;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header p {
+    font-size: 0.9rem;
+  }
+
+  header button {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .photo img {
+    height: 140px;
+  }
+
+  .caption h3 {
+    font-size: 0.9rem;
+  }
+
+  .caption p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.2rem;
+  }
+
+  header p {
+    font-size: 0.8rem;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .filter-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr; /* 1 kolom penuh */
+  }
+
+  .photo img {
+    height: 180px;
+  }
+}

@@ -1,0 +1,17 @@
+section {
+  padding: 40px 20px;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 24px 16px;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  p {
+    font-size: 0.95rem !important;
+  }
+}

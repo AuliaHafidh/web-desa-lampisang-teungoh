@@ -1,0 +1,16 @@
+.chart-box {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  background-color: #f0f8ff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.chart-title {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #0077cc;
+}
